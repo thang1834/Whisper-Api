@@ -1,0 +1,49 @@
+# Translation file for Whisper WebUI
+"Automatic Detection":
+  en: "Automatic Detection"
+  vi: "Tự động phát hiện"
+  zh: "自动检测"
+"Enable Silero VAD Filter":
+  en: "Enable Silero VAD Filter"
+  vi: "Bật bộ lọc Silero VAD"
+  zh: "启用 Silero VAD 过滤器"
+"Enable this to transcribe only detected voice":
+  en: "Enable this to transcribe only detected voice"
+  vi: "Bật tính năng này để chỉ dịch phần có giọng nói"
+  zh: "启用此选项仅转录检测到的语音"
+"Enable Diarization":
+  en: "Enable Diarization"
+  vi: "Bật nhận diện người nói (Diarization)"
+  zh: "启用分角色"
+"Device":
+  en: "Device"
+  vi: "Thiết bị"
+  zh: "设备"
+"HuggingFace Token":
+  en: "HuggingFace Token"
+  vi: "Token HuggingFace"
+  zh: "HuggingFace 令牌"
+"This is only needed the first time you download the model":
+  en: "This is only needed the first time you download the model"
+  vi: "Chỉ cần thiết trong lần đầu tiên tải model"
+  zh: "仅在第一次下载模型 tree 时需要"
+"Offload sub model when finished":
+  en: "Offload sub model when finished"
+  vi: "Giải phóng bộ nhớ sau khi hoàn thành"
+  zh: "完成后卸载子模型"
+"Enable Background Music Remover Filter":
+  en: "Enable Background Music Remover Filter"
+  vi: "Bật bộ lọc tách nhạc nền (UVR)"
+  zh: "启用背景音乐去除过滤器"
+"Enabling this will remove background music":
+  en: "Enabling this will remove background music"
+  vi: "Bật tính năng này sẽ loại bỏ nhạc nền trước khi dịch"
+  zh: "启用此选项将删除背景音乐"
+"Model":
+  en: "Model"
+  vi: "Mô hình"
+  zh: "模型"
+"Save separated files to output":
+  en: "Save separated files to output"
+  vi: "Lưu các file đã tách vào thư mục output"
+  zh: "将分离后的文件保存到输出"

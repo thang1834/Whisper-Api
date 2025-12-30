@@ -1,0 +1,13 @@
+# Exclude large and temporary directories from Docker build context
+outputs/
+models/
+inputs/
+.git/
+__pycache__/
+*.wav
+*.mp3
+*.mp4
+venv/
+.idea/
+.vscode/
+temp/

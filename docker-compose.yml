@@ -1,0 +1,25 @@
+services:
+  whisper-api:
+    build: .
+    container_name: whisper-api
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./models:/app/models
+      - ./outputs:/app/outputs
+      - ./inputs:/app/inputs
+      - ./configs:/app/configs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+
+networks:
+  default:
+    name: whisper-network
