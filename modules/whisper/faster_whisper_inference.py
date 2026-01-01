@@ -148,14 +148,19 @@ class FasterWhisperInference(BaseTranscriptionPipeline):
 
         self.current_model_size = self.model_paths[model_size_dirname]
 
-        local_files_only = False
-        hf_prefix = "models--Systran--faster-whisper-"
-        official_model_path = os.path.join(self.model_dir, hf_prefix+model_size)
-        if ((os.path.isdir(self.current_model_size) and os.path.exists(self.current_model_size)) or
-            (model_size in faster_whisper.available_models() and os.path.exists(official_model_path))):
-            local_files_only = True
-
         self.current_compute_type = compute_type
+        
+        # Check if the local directory actually contains the required model files
+        local_files_only = False
+        if os.path.isdir(self.current_model_size) and self._is_model_complete(self.current_model_size):
+            local_files_only = True
+        elif model_size in faster_whisper.available_models():
+            # For official models, we can also check the default download path
+            hf_prefix = "models--Systran--faster-whisper-"
+            official_model_path = os.path.join(self.model_dir, hf_prefix + model_size)
+            if os.path.isdir(official_model_path) and self._is_model_complete(official_model_path):
+                local_files_only = True
+
         self.model = faster_whisper.WhisperModel(
             device=self.device,
             model_size_or_path=self.current_model_size,
@@ -163,6 +168,27 @@ class FasterWhisperInference(BaseTranscriptionPipeline):
             compute_type=self.current_compute_type,
             local_files_only=local_files_only
         )
+
+    def _is_model_complete(self, model_path: str) -> bool:
+        """
+        Check if the model directory contains the essential files.
+        """
+        required_files = ["model.bin", "config.json"]
+        
+        # Check directly in the model_path
+        if all(os.path.isfile(os.path.join(model_path, f)) for f in required_files):
+            return True
+            
+        # Check in snapshots (for huggingface_hub downloads)
+        snapshots_dir = os.path.join(model_path, "snapshots")
+        if os.path.isdir(snapshots_dir):
+            for snapshot in os.listdir(snapshots_dir):
+                snapshot_path = os.path.join(snapshots_dir, snapshot)
+                if os.path.isdir(snapshot_path):
+                    if all(os.path.isfile(os.path.join(snapshot_path, f)) for f in required_files):
+                        return True
+        
+        return False
 
     def get_model_paths(self):
         """

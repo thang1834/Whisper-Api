@@ -91,6 +91,7 @@ class BaseParams(BaseModel):
 # Models need to be wrapped with Field(Query()) to fix fastapi doc issue.
 # More info : https://github.com/fastapi/fastapi/discussions/8634#discussioncomment-5153136
 class VadParams(BaseParams):
+    model_config = ConfigDict(protected_namespaces=())
     """Voice Activity Detection parameters"""
     vad_filter: bool = Field(default=False, description="Enable voice activity detection to filter out non-speech parts")
     threshold: float = Field(
@@ -158,6 +159,7 @@ class VadParams(BaseParams):
 
 
 class DiarizationParams(BaseParams):
+    model_config = ConfigDict(protected_namespaces=())
     """Speaker diarization parameters"""
     is_diarize: bool = Field(default=False, description="Enable speaker diarization")
     diarization_device: str = Field(default="cuda", description="Device to run Diarization model.")
@@ -198,6 +200,7 @@ class DiarizationParams(BaseParams):
 
 
 class BGMSeparationParams(BaseParams):
+    model_config = ConfigDict(protected_namespaces=())
     """Background music separation parameters"""
     is_separate_bgm: bool = Field(default=False, description="Enable background music separation")
     uvr_model_size: str = Field(
@@ -234,8 +237,8 @@ class BGMSeparationParams(BaseParams):
             ),
             gr.Dropdown(
                 label=_("Model"),
-                choices=["UVR-MDX-NET-Inst_HQ_4",
-                         "UVR-MDX-NET-Inst_3"] if available_models is None else available_models,
+                choices=["UVR-MDX-NET-Inst_HQ_5",
+                         "UVR-MDX-NET-Inst_HQ_4"] if available_models is None else available_models,
                 value=defaults.get("uvr_model_size", cls.__fields__["uvr_model_size"].default),
             ),
             gr.Dropdown(
@@ -261,6 +264,7 @@ class BGMSeparationParams(BaseParams):
 
 
 class WhisperParams(BaseParams):
+    model_config = ConfigDict(protected_namespaces=())
     """Whisper parameters"""
     model_size: str = Field(default="large-v2", description="Whisper model size")
     lang: Optional[str] = Field(default=None, description="Source language of the file to transcribe")
@@ -583,6 +587,7 @@ class WhisperParams(BaseParams):
 
 
 class TranscriptionPipelineParams(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
     """Transcription pipeline parameters"""
     whisper: WhisperParams = Field(default_factory=WhisperParams)
     vad: VadParams = Field(default_factory=VadParams)

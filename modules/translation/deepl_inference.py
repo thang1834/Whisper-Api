@@ -1,5 +1,6 @@
 import os
 import deepl
+import logging
 from typing import List, Optional
 import gradio as gr
 from dotenv import load_dotenv
@@ -9,6 +10,8 @@ from modules.translation.languages import DEEPL_AVAILABLE_LANGS
 from modules.utils.paths import TRANSLATION_OUTPUT_DIR
 
 load_dotenv()
+
+logger = logging.getLogger("WhisperAPI")
 
 class DeepLInference(TranslationBase):
     def __init__(self,
@@ -22,13 +25,13 @@ class DeepLInference(TranslationBase):
         self.server_url = os.getenv("DEEPL_SERVER_URL", "https://api-free.deepl.com")
         
         if not self.api_key:
-            print("Warning: DEEPL_API_KEY not found in environment variables.")
+            logger.warning("DEEPL_API_KEY not found in environment variables.")
             self.translator = None
         else:
             try:
                 self.translator = deepl.Translator(self.api_key, server_url=self.server_url)
             except Exception as e:
-                print(f"Error initializing DeepL translator: {e}")
+                logger.error(f"Error initializing DeepL translator: {e}")
                 self.translator = None
 
     def translate(self, text: str) -> str:
@@ -54,7 +57,7 @@ class DeepLInference(TranslationBase):
             )
             return [result.text for result in results]
         except Exception as e:
-            print(f"DeepL Translation Error: {e}")
+            logger.error(f"DeepL Translation Error: {e}")
             return [f"[Translation Error: {e}]"] * len(texts)
 
     def update_model(self,
@@ -109,6 +112,6 @@ class DeepLInference(TranslationBase):
             
         self.tgt_lang = map_to_deepl(tgt_lang)
         
-        print(f"DeepL: Selected Source: {self.src_lang}, Target: {self.tgt_lang}")
+        logger.info(f"DeepL: Selected Source: {self.src_lang}, Target: {self.tgt_lang}")
 
 # DEEPL_AVAILABLE_LANGS moved to languages.py

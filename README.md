@@ -22,9 +22,12 @@
 - **VAD (Voice Activity Detection)**: Lọc bỏ khoảng lặng và nhiễu bằng Silero VAD.
 
 ### 3. Professional Translation (Vượt rào IP Block)
-- Tích hợp **DeepL**, **DeepLX (Docker)** và **PyDeepLX (Free)**.
-- **Batch Translation**: Gộp dòng thông minh (Chunking) giúp giảm 90% số lượng request, tránh bị chặn IP.
-- **Auto Delay**: Cơ chế nghỉ ngẫu nhiên giúp duy trì sự ổn định cho các API miễn phí.
+- Tích hợp **DeepL**, **DeepLX (Docker)**, **PyDeepLX (Free)** và **DeepL-CLI (Browser)**.
+- **DeepL-CLI (High-Performance)**: Engine tùy chỉnh sử dụng **Playwright** để tái sử dụng phiên trình duyệt (Headless Chromium), giúp dịch cực nhanh và cực kỳ khó bị chặn bởi DeepL.
+- **Optimized Batch Translation**: Gộp dòng thông minh (Chunking) với cơ chế tự động đồng bộ hóa đoạn dịch, giúp giảm 90% số lượng request và đảm bảo tính chính xác cho file SRT dài.
+- **Rate Limit Protection**: Tự động dừng batch khi phát hiện lỗi 429 hoặc lỗi kết nối, giúp bảo vệ IP người dùng.
+- **Security**: Hỗ trợ `DEEPLX_TOKEN` cho các server DeepLX có bảo mật.
+- **Performance Fix**: Đã loại bỏ hoàn toàn các cấu trúc bảo vệ Pydantic gây cảnh báo khi khởi động, giúp server tải nhanh hơn.
 
 ### 4. Enterprise Ready
 - **WebSocket Real-time**: Theo dõi tiến độ từng % qua WebSocket.
@@ -84,11 +87,12 @@ Dự án hiện tại đã được **hệ thống hóa toàn bộ tham số** v
 | Nhóm | Biến chính | Mô tả |
 |------|------------|-------|
 | **Server** | `HOST`, `PORT`, `ALLOW_ORIGINS` | Cấu hình mạng và CORS. |
-| **Whisper** | `WHISPER_TYPE`, `DEFAULT_MODEL_SIZE` | Chọn engine và kích thước mô hình (large-v3, small...). |
+| **Whisper** | `WHISPER_TYPE`, `DEFAULT_MODEL_SIZE` | Chọn engine và kích thước mô hình (large, large-v2, large-v3). |
 | **VAD** | `DEFAULT_VAD_FILTER` | Bật/tắt bộ lọc giọng nói. |
 | **Diarization**| `HF_TOKEN` | Token HuggingFace để chạy Pyannote. |
 | **UVR** | `DEFAULT_IS_SEPARATE_BGM` | Tự động tách nhạc nền trước khi dịch. |
-| **Translation**| `TRANSLATION_ENGINE` | Chọn `deepl`, `deeplx` hoặc `pydeeplx`. |
+| **Translation**| `TRANSLATION_ENGINE` | Chọn `deepl`, `deeplx`, `pydeeplx` hoặc `deepl_cli`. |
+| **Translation**| `DEEPLX_TOKEN` | Token bảo mật cho server DeepLX (nếu có). |
 
 ---
 

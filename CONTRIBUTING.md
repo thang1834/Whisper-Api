@@ -22,7 +22,8 @@ Thank you for considering contributing to Whisper API Server! We welcome all typ
 
 1. **Environment**: Python 3.11 is required.
 2. **Dependencies**: Install via `pip install -r requirements.txt`.
-3. **Running**: Use `python api_server.py` to start the development server.
+3. **Playwright**: If using `deepl_cli`, run `playwright install chromium`. 
+4. **Running**: Use `python api_server.py` to start the development server.
 4. **Testing**: We have several scripts in the `test/` folder (e.g., `verify_api.py`, `verify_ws.py`) to help you validate your changes.
 5. **Linting**: We recommend using `ruff` or `flake8` for linting.
 

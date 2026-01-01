@@ -20,10 +20,7 @@ Dự án hỗ trợ 3 engine chính:
 
 | Size | Tốc độ | Độ chính xác | VRAM yêu cầu (FP16) |
 | :--- | :--- | :--- | :--- |
-| **Tiny** | ⚡ Siêu nhanh | ⭐ (Nhiều lỗi) | ~1 GB |
-| **Base** | ⚡ Nhanh | ⭐⭐ | ~1 GB |
-| **Small** | ✅ Khá | ⭐⭐⭐ | ~2 GB |
-| **Medium** | 🐢 Chậm | ⭐⭐⭐⭐ | ~5 GB |
+| **Large-v2** | 🐢 Chậm | ⭐⭐⭐⭐⭐ | ~10 GB |
 | **Large-v3** | 🐢 Rất chậm | ⭐⭐⭐⭐⭐+ | ~10 GB |
 
 ---
@@ -32,13 +29,12 @@ Dự án hỗ trợ 3 engine chính:
 
 Dự án sử dụng các mô hình MDX-NET để tách lời nói khỏi nhạc nền/tiếng ồn:
 
+- **UVR-MDX-NET-Inst_HQ_5 (Mới)**:
+    - **Ưu điểm**: Tách giọng nói (Vocals) sạch nhất, ít bị lẫn tiếng người vào nhạc nhất. Rất tốt cho việc lấy hội thoại.
+    - **Nhược điểm**: Phần nhạc nền (Instrumental) có thể bị "muddy" (đục) hơn một chút so với HQ_4.
 - **UVR-MDX-NET-Inst_HQ_4**: 
-    - **Ưu điểm**: Tách lời sạch nhất, chất lượng phòng thu. Khuyên dùng cho Audio nhiều nhạc.
-    - **Nhược điểm**: Chạy rất nặng, tốn nhiều VRAM.
-- **UVR-MDX-NET-Inst_3**: 
-    - **Ưu điểm**: Nhanh, nhẹ hơn.
-    - **Nhược điểm**: Có thể còn sót lại tạp âm ở mức độ thấp.
-
+    - **Ưu điểm**: Tách nhạc nền cực sạch, âm thanh tách bạch, không bị đục. Tốc độ xử lý nhanh và ổn định.
+    - **Nhược điểm**: Có thể còn sót lại một chút "vocal residue" (âm thanh giọng nói mờ) trong bản nhạc nền so với HQ_5.
 ---
 
 ## 4. Dịch thuật (Translation Engines)
@@ -48,11 +44,12 @@ Dự án tập trung vào các giải pháp dịch thuật chất lượng cao t
 | Engine | Chất lượng | Chi phí | Đặc điểm |
 | :--- | :--- | :--- | :--- |
 | **DeepL Official** | ⭐⭐⭐⭐⭐ | Trả phí (API Key) | Ổn định tuyệt đối, tốc độ cao. |
-| **DeepLX (Docker)** | ⭐⭐⭐⭐⭐ | Miễn phí | Cần tự cài Docker DeepLX. Phù hợp cho cá nhân. |
-| **PyDeepLX** | ⭐⭐⭐⭐ | Miễn phí | Không cần cài đặt server, sử dụng trực tiếp API web của DeepL. |
+| **DeepLX (Docker)** | ⭐⭐⭐⭐⭐ | Miễn phí | Cần tự cài Docker DeepLX. Hỗ trợ `DEEPLX_TOKEN` để bảo mật. |
+| **PyDeepLX** | ⭐⭐⭐⭐ | Miễn phí | Sử dụng thư viện Python, không cần cài đặt server. |
+| **DeepL-CLI** | ⭐⭐⭐⭐⭐ | Miễn phí | Sử dụng trình duyệt (Playwright), ổn định nhất khi bị chặn IP. |
 
 > [!IMPORTANT]
-> **Batching Strategy**: Dự án tự động gộp nhiều câu vào một "Chunk" lớn (lên tới 4500 ký tự) để tối ưu hóa tốc độ và tránh bị DeepL khóa IP.
+> **Batching Strategy**: Dự án sử dụng cơ chế gộp câu thông minh. Đối với `DeepL-CLI`, các đoạn được gộp lên đến 1000 ký tự và xử lý trong cùng một phiên trình duyệt để tối ưu tốc độ và tránh bị khóa.
 
 ---
 

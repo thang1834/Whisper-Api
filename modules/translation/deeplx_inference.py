@@ -1,5 +1,6 @@
 import os
 import requests
+import logging
 from typing import List, Optional
 import gradio as gr
 from dotenv import load_dotenv
@@ -10,6 +11,8 @@ from modules.utils.paths import TRANSLATION_OUTPUT_DIR
 
 load_dotenv()
 
+logger = logging.getLogger("WhisperAPI")
+
 class DeepLXInference(TranslationBase):
     def __init__(self,
                  output_dir: str = TRANSLATION_OUTPUT_DIR
@@ -19,7 +22,10 @@ class DeepLXInference(TranslationBase):
             output_dir=output_dir
         )
         self.api_url = os.getenv("DEEPLX_API_URL", "http://localhost:1188/translate")
-        print(f"DeepLX Initialized with URL: {self.api_url}")
+        self.api_token = os.getenv("DEEPLX_TOKEN", "")
+        logger.info(f"DeepLX Initialized with URL: {self.api_url}")
+        if self.api_token:
+            logger.info("DeepLX: Using Authentication Token")
 
     def translate(self, text: str) -> str:
         if not text or text.strip() == "":
@@ -57,7 +63,12 @@ class DeepLXInference(TranslationBase):
         import time
         import random
 
+        self.stop_batch = False
+
         def translate_chunk(chunk_text: str) -> List[str]:
+            if self.stop_batch:
+                return ["[Batch Stopped due to Rate Limit]"]
+
             try:
                 # Small delay to keep it "natural"
                 time.sleep(random.uniform(1.0, 2.0))
@@ -68,7 +79,16 @@ class DeepLXInference(TranslationBase):
                     "target_lang": self.tgt_lang
                 }
                 
-                response = requests.post(self.api_url, json=payload, timeout=20)
+                headers = {"Content-Type": "application/json"}
+                if self.api_token:
+                    headers["Authorization"] = f"Bearer {self.api_token}"
+
+                response = requests.post(self.api_url, json=payload, headers=headers, timeout=20)
+                
+                if response.status_code == 429:
+                    self.stop_batch = True
+                    return ["[Rate Limit Blocked (429)]"]
+
                 response.raise_for_status()
                 data = response.json()
                 
@@ -76,9 +96,15 @@ class DeepLXInference(TranslationBase):
                     translated_combined = data.get("data", "")
                     return translated_combined.split("\n\n")
                 else:
-                    return [f"[DeepLX Error: {data.get('message')}]"]
+                    msg = data.get("message", "Unknown DeepLX Error")
+                    if "Too many requests" in msg or "429" in msg:
+                        self.stop_batch = True
+                    return [f"[DeepLX Error: {msg}]"]
             except Exception as e:
-                return [f"[DeepLX Error: {str(e)}]"]
+                err_msg = str(e)
+                if "429" in err_msg or "Too many requests" in err_msg:
+                    self.stop_batch = True
+                return [f"[DeepLX Error: {err_msg}]"]
 
         # 1 worker is safest for free API
         with ThreadPoolExecutor(max_workers=1) as executor:
@@ -138,4 +164,4 @@ class DeepLXInference(TranslationBase):
             self.src_lang = None
             
         self.tgt_lang = map_to_deepl_code(tgt_lang)
-        print(f"DeepLX: Selected Source: {self.src_lang}, Target: {self.tgt_lang}")
+        logger.info(f"DeepLX: Selected Source: {self.src_lang}, Target: {self.tgt_lang}")

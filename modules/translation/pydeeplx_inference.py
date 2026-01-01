@@ -1,4 +1,5 @@
 import os
+import logging
 from typing import List, Optional
 import gradio as gr
 from PyDeepLX import PyDeepLX
@@ -8,6 +9,8 @@ from modules.translation.translation_base import TranslationBase
 from modules.translation.languages import DEEPL_AVAILABLE_LANGS
 from modules.utils.paths import TRANSLATION_OUTPUT_DIR
 
+logger = logging.getLogger("WhisperAPI")
+
 class PyDeepLXInference(TranslationBase):
     def __init__(self,
                  output_dir: str = TRANSLATION_OUTPUT_DIR
@@ -16,7 +19,7 @@ class PyDeepLXInference(TranslationBase):
             model_dir="", 
             output_dir=output_dir
         )
-        print("PyDeepLX Initialized (No server required)")
+        logger.info("PyDeepLX Initialized (No server required)")
 
     def translate(self, text: str) -> str:
         if not text or text.strip() == "":
@@ -32,7 +35,7 @@ class PyDeepLXInference(TranslationBase):
             )
             return result
         except Exception as e:
-            print(f"PyDeepLX Translation Error: {e}")
+            logger.error(f"PyDeepLX Translation Error: {e}")
             return f"[PyDeepLX Error: {e}]"
 
     def translate_batch(self, texts: List[str]) -> List[str]:
@@ -151,4 +154,4 @@ class PyDeepLXInference(TranslationBase):
             self.src_lang = None
             
         self.tgt_lang = map_to_deepl_code(tgt_lang)
-        print(f"PyDeepLX: Selected Source: {self.src_lang}, Target: {self.tgt_lang}")
+        logger.info(f"PyDeepLX: Selected Source: {self.src_lang}, Target: {self.tgt_lang}")

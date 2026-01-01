@@ -16,7 +16,7 @@ def test_pydeeplx():
     print("Đang dịch sang tiếng Việt...")
     
     # Cấu hình ngôn ngữ
-    pydeeplx_inf.update_model(model_size="", src_lang="auto", tgt_lang="VI")
+    pydeeplx_inf.update_model(src_lang="auto", tgt_lang="VI")
     
     # Dịch thử nghiệm
     translated = pydeeplx_inf.translate(test_text)

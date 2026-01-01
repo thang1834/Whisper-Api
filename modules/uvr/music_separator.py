@@ -40,7 +40,7 @@ class MusicSeparator:
         os.makedirs(instrumental_output_dir, exist_ok=True)
         os.makedirs(vocals_output_dir, exist_ok=True)
         self.audio_info = None
-        self.available_models = ["UVR-MDX-NET-Inst_HQ_4", "UVR-MDX-NET-Inst_3"]
+        self.available_models = ["UVR-MDX-NET-Inst_HQ_5", "UVR-MDX-NET-Inst_HQ_4"]
         self.default_model = self.available_models[0]
         self.current_model_size = self.default_model
         self.model_config = {

@@ -1,6 +1,7 @@
 import os
 import torch
 import gradio as gr
+import logging
 from abc import ABC, abstractmethod
 import gc
 from typing import List
@@ -12,6 +13,8 @@ from modules.whisper.data_classes import *
 from modules.utils.subtitle_manager import *
 from modules.utils.files_manager import load_yaml, save_yaml
 from modules.utils.paths import DEFAULT_PARAMETERS_CONFIG_PATH, TRANSLATION_OUTPUT_DIR
+
+logger = logging.getLogger("WhisperAPI")
 
 
 class TranslationBase(ABC):
@@ -119,7 +122,7 @@ class TranslationBase(ABC):
             return [gr_str, output_file_paths]
 
         except Exception as e:
-            print(f"Error translating file: {e}")
+            logger.error(f"Error translating file: {e}")
             raise
         finally:
             self.offload()

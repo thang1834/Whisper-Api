@@ -40,6 +40,7 @@ class TranslationEngine(str, Enum):
     DEEPL = "deepl"
     DEEPLX = "deeplx"
     PYDEEPLX = "pydeeplx"
+    DEEPL_CLI = "deepl_cli"
 
 # Dynamically create Enum for DeepL Languages
 _deepl_lang_dict = {"AUTO": "auto"}
@@ -57,10 +58,6 @@ class ResponseFormat(str, Enum):
     TXT = "txt"
 
 class ModelSize(str, Enum):
-    TINY = "tiny"
-    BASE = "base"
-    SMALL = "small"
-    MEDIUM = "medium"
     LARGE = "large"
     LARGE_V2 = "large-v2"
     LARGE_V3 = "large-v3"
@@ -71,8 +68,8 @@ class ComputeType(str, Enum):
     INT8 = "int8"
 
 class UvrModel(str, Enum):
+    UVR_MDX_NET_Inst_HQ_5 = "UVR-MDX-NET-Inst_HQ_5"
     UVR_MDX_NET_Inst_HQ_4 = "UVR-MDX-NET-Inst_HQ_4"
-    UVR_MDX_NET_Inst_3 = "UVR-MDX-NET-Inst_3"
 
 # DeepL doesn't need a model size selection in the same way NLLB did
 
@@ -94,7 +91,20 @@ class LanguageCode(str, Enum):
     HINDI = "Hindi"
 
 class TranscriptionOptions(BaseModel):
-    model_config = ConfigDict(protected_namespaces=())
+    model_config = ConfigDict(
+        protected_namespaces=(),
+        json_schema_extra={
+            "example": {
+                "model_size": "large-v3",
+                "lang": "Vietnamese",
+                "is_translate": False,
+                "response_format": "json",
+                "vad_filter": True,
+                "is_diarize": False,
+                "is_separate_bgm": False
+            }
+        }
+    )
     """
     Options for transcription.
     """
@@ -136,20 +146,6 @@ class TranscriptionOptions(BaseModel):
     save_file: bool = Field(False, description="Whether to save the intermediate separated audio files (e.g., vocal.wav, instrumental.wav).")
     request_id: Optional[str] = Field(None, description="Unique ID to track progress via WebSockets.")
 
-    model_config = ConfigDict(
-        protected_namespaces=(),
-        json_schema_extra={
-            "example": {
-                "model_size": "large-v3",
-                "lang": "Vietnamese",
-                "is_translate": False,
-                "response_format": "json",
-                "vad_filter": True,
-                "is_diarize": False,
-                "is_separate_bgm": False
-            }
-        }
-    )
 
     @classmethod
     def as_form(
@@ -224,16 +220,6 @@ class TranscriptionOptions(BaseModel):
         )
 
 class TranslationOptions(BaseModel):
-    model_config = ConfigDict(protected_namespaces=())
-    """
-    Options for text/subtitle translation using DeepL or DeepLX.
-    """
-    engine: TranslationEngine = Field(TranslationEngine.DEEPL, description="Translation engine to use.")
-    src_lang: DeepLLanguage = Field(DeepLLanguage.AUTO, description="Source language (or 'AUTO' for detection).")
-    tgt_lang: DeepLLanguage = Field(DeepLLanguage.VIETNAMESE, description="Target language.")
-    add_timestamp: bool = Field(True, description="Add timestamp to filename if saving.")
-    request_id: Optional[str] = Field(None, description="Unique ID to track progress via WebSockets.")
-
     model_config = ConfigDict(
         protected_namespaces=(),
         json_schema_extra={
@@ -245,6 +231,14 @@ class TranslationOptions(BaseModel):
             }
         }
     )
+    """
+    Options for text/subtitle translation using DeepL or DeepLX.
+    """
+    engine: TranslationEngine = Field(TranslationEngine.DEEPL, description="Translation engine to use.")
+    src_lang: DeepLLanguage = Field(DeepLLanguage.AUTO, description="Source language (or 'AUTO' for detection).")
+    tgt_lang: DeepLLanguage = Field(DeepLLanguage.VIETNAMESE, description="Target language.")
+    add_timestamp: bool = Field(True, description="Add timestamp to filename if saving.")
+    request_id: Optional[str] = Field(None, description="Unique ID to track progress via WebSockets.")
 
     @classmethod
     def as_form(

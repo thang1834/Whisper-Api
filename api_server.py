@@ -36,6 +36,7 @@ from modules.api.schemas import (
 from modules.translation.deepl_inference import DeepLInference
 from modules.translation.deeplx_inference import DeepLXInference
 from modules.translation.pydeeplx_inference import PyDeepLXInference
+from modules.translation.deepl_cli_inference import DeepLCLIInference
 from modules.api.utils import LANGUAGE_NAME_TO_CODE, setup_logging
 
 # 4. Logger Setup
@@ -197,6 +198,8 @@ def get_translation_inference(options: TranslationOptions):
             translation_inf = DeepLXInference()
         elif engine_type == TranslationEngine.PYDEEPLX:
             translation_inf = PyDeepLXInference()
+        elif engine_type == TranslationEngine.DEEPL_CLI:
+            translation_inf = DeepLCLIInference()
         current_engine = engine_type
     
     # Update languages
