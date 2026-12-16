@@ -1,3 +1,5 @@
+**English** | [Tiếng Việt](README-vi.md)
+
 # Whisper API Server
 
 A self-hosted, high-performance speech-to-text and subtitle translation API built on FastAPI. It combines multiple Whisper engines with voice activity detection, speaker diarization, background-music separation, and DeepL translation in one pipeline, with real-time progress over WebSockets.
