@@ -2,7 +2,7 @@
 *.png
 *.mp4
 *.mp3
-**/# .env
+.env
 **/.idea/
 **/.pytest_cache/
 **/venv/
@@ -10,3 +10,15 @@
 outputs/
 models/
 modules/yt_tmp.wav
+
+
+
+
+
+
+
+
+
+
+
+
