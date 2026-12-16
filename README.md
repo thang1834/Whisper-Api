@@ -79,7 +79,7 @@ graph TD
 
 ## License
 
-MIT — see `LICENSE` (to be added; the badge in the previous README claimed MIT but no license file exists yet).
+MIT — see [`LICENSE`](LICENSE).
 
 ## Author
 
